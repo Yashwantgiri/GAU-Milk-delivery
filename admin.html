@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:15px}
+.card{background:white;padding:15px;border-radius:10px;margin-bottom:12px}
+button{padding:8px 12px;border:none;border-radius:6px;margin:3px;cursor:pointer}
+.paid{background:green;color:white}
+.remind{background:#25D366;color:white}
+</style>
+</head>
+<body>
+<h2>Gau Sewa - Dashboard 🐄</h2>
+<div id="login">
+<input type="password" id="pass" placeholder="Password daalo" style="padding:10px;width:80%"><br><br>
+<button onclick="login()" style="background:black;color:white">Login</button>
+</div>
+<div id="dash" style="display:none">
+<h3>Total Orders: <span id="count">0</span></h3>
+<div id="orders"></div>
+</div>
+<script>
+function login(){
+  if(document.getElementById('pass').value === 'Kiran1234'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('dash').style.display='block';
+    showOrders();
+  } else { alert('Galat Password!'); }
+}
+function showOrders(){
+  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  document.getElementById('count').innerText = orders.length;
+  let html = '';
+  orders.reverse().forEach((o,i)=>{
+    html += <div class="card"><b>${o.name}</b><br>Phone: ${o.phone}<br>Doodh: ${o.milk}<br>Address: ${o.address}<br>Payment: ${o.payment}<br><br><button class="paid" onclick="markPaid(${i})">Paid Karo ✅</button><a href="https://wa.me/91${o.phone}?text=${encodeURIComponent('Namaste '+o.name+' ji, Gau Sewa se aapka doodh ka payment pending hai. UPI ID: 8726340279-3@ybl pe payment kar dijiye.')}" target="_blank"><button class="remind">Reminder Bhejo 📩</button></a></div>;
+  });
+  document.getElementById('orders').innerHTML = html || 'Abhi koi order nahi hai';
+}
+function markPaid(i){
+  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  orders[orders.length-1-i].payment = 'PAID ✅';
+  localStorage.setItem('orders', JSON.stringify(orders));
+  showOrders();
+}
+</script>
+</body>
+</html>
