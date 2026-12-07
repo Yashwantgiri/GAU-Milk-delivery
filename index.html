@@ -1,61 +1,10 @@
+
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAU Milk Delivery - Deoria</title>
-<style>
-body{font-family:Arial;text-align:center;background:#fff8e1;margin:0;padding:15px}
-.box{background:white;padding:20px;border-radius:15px;max-width:420px;margin:auto;box-shadow:0 4px 15px #ccc}
-h1{color:#2e7d32}
-input,select{width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.card{border:1px solid #eee;padding:10px;border-radius:10px;background:#f9fff9}
-button{padding:13px;width:100%;border:none;border-radius:10px;font-size:18px;cursor:pointer}
-.orderBtn{background:#2e7d32;color:white}
-.upiBtn{background:#5f259f;color:white;margin-top:10px}
-</style>
-</head>
-<body>
-<div class="box">
-<h1>🐄 GAU Milk Delivery</h1>
-<p>Deoria, Uttar Pradesh - Shudh Doodh, Roz Subah</p>
-<div class="card"><b>Gaay Ka Doodh - Rs 55 / Litre</b><br>Halka, healthy, roz ke liye best</div><br>
-<div class="card"><b>Bhains Ka Doodh - Rs 70 / Litre</b><br>Gaadha, malai-daar, chai ke liye best</div>
-<p>🌞 Morning / Evening Delivery &nbsp; 📅 Holiday Manage Kare &nbsp; 🚚 Free Home Delivery</p>
-<input type="text" id="name" placeholder="Apna Naam">
-<input type="text" id="phone" placeholder="Mobile Number">
-<input type="text" id="address" placeholder="Poora Address, Deoria">
-<select id="milk">
-<option>Gaay Ka Doodh - 1 Litre</option>
-<option>Bhains Ka Doodh - 1 Litre</option>
-<option>Gaay Ka Doodh - 2 Litre</option>
-<option>Bhains Ka Doodh - 2 Litre</option>
-</select>
-<select id="time"><option>Subah 5 Baje Delivery</option><option>Shaam 5 Baje Delivery</option></select>
-<button class="orderBtn" onclick="placeOrder()">Order Karo</button>
-<button class="upiBtn" onclick="payUPI()">UPI se Payment Karo 📱</button>
-<p style="font-size:13px">UPI ID: 8726340279-3@ybl<br>Payment ke baad screenshot WhatsApp 8726340279 pe bhejein</p>
-<a href="admin.html" style="font-size:12px;color:#999">Admin Login</a>
-</div>
+<html><body style="font-family:sans-serif;padding:20px">
+<h2>GAU Milk - Orders</h2>
+<div id="list">Loading...</div>
 <script>
-function placeOrder(){
-  let name=document.getElementById('name').value;
-  let phone=document.getElementById('phone').value;
-  let address=document.getElementById('address').value;
-  let milk=document.getElementById('milk').value;
-  if(!name || !phone || !address){ alert('Naam, Mobile aur Address bhariye'); return; }
-  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-  orders.push({name:name, phone:phone, address:address, milk:milk, payment:'PENDING'});
-  localStorage.setItem('orders', JSON.stringify(orders));
-  alert('Dhanyavad! Aapka Order Mil Gaya. Kal Se Doodh Aa Jayega.');
-  payUPI();
-}
-function payUPI(){
-  let milk = document.getElementById('milk').value;
-  let amt = milk.includes('2 Litre') ? 110 : 55;
-  if(milk.includes('Bhains')) amt = milk.includes('2 Litre') ? 140 : 70;
-  window.location.href = 'upi://pay?pa=8726340279-3@ybl&pn=GAU%20Milk%20Delivery&am='+amt+'&cu=INR&tn=Milk%20Payment';
-}
+let o=JSON.parse(localStorage.getItem('gau_orders')||'[]');
+document.getElementById('list').innerHTML = o.length ? o.map(x=>'<div style="border:1px solid #ccc;padding:10px;margin:10px">'+x.name+' - '+x.phone+' - '+x.address+'</div>').join('') : 'Koi order nahi mila. Pehle isi phone se ek order karo.';
 </script>
-</body>
-</html>
+</body></html>
