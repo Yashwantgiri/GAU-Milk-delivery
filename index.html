@@ -1,10 +1,20 @@
-
-<!DOCTYPE html>
-<html><body style="font-family:sans-serif;padding:20px">
-<h2>GAU Milk - Orders</h2>
-<div id="list">Loading...</div>
+!DOCTYPE html>
+<html><head><title>GAU Milk Delivery</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;padding:20px;max-width:400px;margin:auto;text-align:center">
+<h1>🐄 GAU Milk Delivery</h1>
+<p>Shudh Desi Doodh - Roz Subah Fresh</p>
+<input id="name" placeholder="Apna Naam" style="width:100%;padding:12px;margin:5px"><br>
+<input id="phone" placeholder="Mobile Number" style="width:100%;padding:12px;margin:5px"><br>
+<input id="address" placeholder="Pura Address" style="width:100%;padding:12px;margin:5px"><br>
+<select id="milk" style="width:100%;padding:12px;margin:5px"><option value="1">1 Litre - ₹60</option><option value="2">2 Litre - ₹120</option><option value="5">5 Litre - ₹300</option></select><br>
+<button onclick="order()" style="width:100%;padding:15px;background:green;color:white;font-size:18px;border:none;border-radius:10px">Order Karo</button>
 <script>
+function order(){
 let o=JSON.parse(localStorage.getItem('gau_orders')||'[]');
-document.getElementById('list').innerHTML = o.length ? o.map(x=>'<div style="border:1px solid #ccc;padding:10px;margin:10px">'+x.name+' - '+x.phone+' - '+x.address+'</div>').join('') : 'Koi order nahi mila. Pehle isi phone se ek order karo.';
+o.push({name:document.getElementById('name').value,phone:document.getElementById('phone').value,address:document.getElementById('address').value,milk:document.getElementById('milk').value});
+localStorage.setItem('gau_orders',JSON.stringify(o));
+alert('Dhanyavad! Aapka Order Mil Gaya');
+window.location.href='upi://pay?pa=8726340279-3@ybl&pn=GAU%20Milk&cu=INR';
+}
 </script>
 </body></html>
